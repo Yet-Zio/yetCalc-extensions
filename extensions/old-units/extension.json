@@ -1,0 +1,83 @@
+{
+  "format": 1,
+  "id": "old-units",
+  "name": "Old units",
+  "version": "1.0",
+  "icon": "history",
+  "author": "yetCalc",
+  "contact": "https://github.com/Yet-Zio/yetCalc",
+  "license": "CC0-1.0",
+  "description": "Historic units for the converter.",
+  "units": [
+    {
+      "group": "length",
+      "name": "Fathom",
+      "size": "1.8288"
+    },
+    {
+      "group": "length",
+      "name": "Rod",
+      "size": "5.0292"
+    },
+    {
+      "group": "length",
+      "name": "Chain",
+      "size": "20.1168"
+    },
+    {
+      "group": "length",
+      "name": "League",
+      "size": "4828.032"
+    },
+    {
+      "group": "length",
+      "name": "Hand",
+      "size": "0.1016"
+    },
+    {
+      "group": "length",
+      "name": "Royal cubit",
+      "size": "0.5236"
+    },
+    {
+      "group": "weight",
+      "name": "Troy ounce",
+      "size": "0.0311034768"
+    },
+    {
+      "group": "weight",
+      "name": "Troy pound",
+      "size": "0.3732417216"
+    },
+    {
+      "group": "weight",
+      "name": "Dram",
+      "size": "0.0017718451953125"
+    },
+    {
+      "group": "volume",
+      "name": "Firkin (UK)",
+      "size": "0.04091481"
+    },
+    {
+      "group": "volume",
+      "name": "Hogshead (UK)",
+      "size": "0.32731848"
+    },
+    {
+      "group": "area",
+      "name": "Rood",
+      "size": "1011.7141056"
+    },
+    {
+      "group": "area",
+      "name": "Square rod",
+      "size": "25.29285264"
+    },
+    {
+      "group": "time",
+      "name": "Shake",
+      "size": "0.00000001"
+    }
+  ]
+}

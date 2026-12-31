@@ -1,0 +1,236 @@
+{
+  "format": 1,
+  "id": "geometry",
+  "name": "Geometry",
+  "version": "1.0",
+  "icon": "shapes",
+  "author": "yetCalc",
+  "contact": "https://github.com/Yet-Zio/yetCalc",
+  "license": "CC0-1.0",
+  "description": "Areas and volumes of common shapes, and triangles.",
+  "functions": [
+    {
+      "name": "circle",
+      "parameters": [
+        "r"
+      ],
+      "expression": "pi*r^2",
+      "description": "Area of a circle"
+    },
+    {
+      "name": "sphere",
+      "parameters": [
+        "r"
+      ],
+      "expression": "4/3*pi*r^3",
+      "description": "Volume of a sphere"
+    },
+    {
+      "name": "cylinder",
+      "parameters": [
+        "r",
+        "h"
+      ],
+      "expression": "pi*r^2*h",
+      "description": "Volume of a cylinder"
+    },
+    {
+      "name": "cone",
+      "parameters": [
+        "r",
+        "h"
+      ],
+      "expression": "pi*r^2*h/3",
+      "description": "Volume of a cone"
+    },
+    {
+      "name": "heron",
+      "parameters": [
+        "a",
+        "b",
+        "c"
+      ],
+      "expression": "sqrt((a+b+c)*(b+c-a)*(a+c-b)*(a+b-c))/4",
+      "description": "Area of a triangle from its three sides"
+    },
+    {
+      "name": "polygon",
+      "parameters": [
+        "n",
+        "a"
+      ],
+      "expression": "n*a^2/(4*tan(180/n))",
+      "description": "Area of a regular polygon with n sides, with angles in degrees"
+    }
+  ],
+  "keys": [
+    {
+      "name": "GEO",
+      "title": "Geometry",
+      "keys": [
+        {
+          "label": "circle"
+        },
+        {
+          "label": "sphere"
+        },
+        {
+          "label": "cylinder"
+        },
+        {
+          "label": "cone"
+        },
+        {
+          "label": "heron"
+        },
+        {
+          "label": "polygon"
+        },
+        {
+          "label": ",",
+          "input": ","
+        },
+        {
+          "label": "x²",
+          "input": "^2"
+        },
+        {
+          "label": "x³",
+          "input": "^3"
+        }
+      ]
+    }
+  ],
+  "tools": [
+    {
+      "id": "triangle",
+      "name": "Triangle",
+      "description": "From its three sides",
+      "fields": [
+        {
+          "name": "one",
+          "label": "Side a",
+          "default": "3"
+        },
+        {
+          "name": "two",
+          "label": "Side b",
+          "default": "4"
+        },
+        {
+          "name": "three",
+          "label": "Side c",
+          "default": "5"
+        }
+      ],
+      "results": [
+        {
+          "label": "Area",
+          "expression": "heron(one,two,three)",
+          "decimals": 3
+        },
+        {
+          "label": "Perimeter",
+          "expression": "one+two+three"
+        },
+        {
+          "label": "Largest angle",
+          "expression": "arccos((min(one,two,three)^2+med(one,two,three)^2-max(one,two,three)^2)/(2*min(one,two,three)*med(one,two,three)))",
+          "decimals": 1,
+          "unit": "°"
+        }
+      ]
+    },
+    {
+      "id": "tank",
+      "icon": "ruler",
+      "name": "Round tank",
+      "description": "What fits in",
+      "fields": [
+        {
+          "name": "diameter",
+          "label": "Diameter",
+          "default": "60",
+          "unit": "cm"
+        },
+        {
+          "name": "level",
+          "label": "Height",
+          "default": "90",
+          "unit": "cm"
+        },
+        {
+          "name": "full",
+          "label": "Filled",
+          "default": "100",
+          "unit": "%"
+        }
+      ],
+      "results": [
+        {
+          "label": "Content",
+          "expression": "cylinder(diameter/2,level)*full/100/1000",
+          "decimals": 1,
+          "unit": "l"
+        }
+      ]
+    },
+    {
+      "id": "paint",
+      "icon": "home",
+      "name": "Paint for a room",
+      "description": "Walls without doors and windows",
+      "fields": [
+        {
+          "name": "length",
+          "label": "Length",
+          "default": "4.5",
+          "unit": "m"
+        },
+        {
+          "name": "width",
+          "label": "Width",
+          "default": "3.6",
+          "unit": "m"
+        },
+        {
+          "name": "height",
+          "label": "Height",
+          "default": "2.5",
+          "unit": "m"
+        },
+        {
+          "name": "openings",
+          "label": "Doors and windows",
+          "default": "4",
+          "unit": "m²"
+        },
+        {
+          "name": "coats",
+          "label": "Coats",
+          "default": "2"
+        },
+        {
+          "name": "spread",
+          "label": "One liter is enough for",
+          "default": "9",
+          "unit": "m²"
+        }
+      ],
+      "results": [
+        {
+          "label": "Paint",
+          "expression": "((length+width)*2*height-openings)*coats/spread",
+          "decimals": 1,
+          "unit": "l"
+        },
+        {
+          "label": "Area",
+          "expression": "(length+width)*2*height-openings",
+          "decimals": 1,
+          "unit": "m²"
+        }
+      ]
+    }
+  ]
+}

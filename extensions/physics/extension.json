@@ -1,0 +1,257 @@
+{
+  "format": 1,
+  "id": "physics",
+  "name": "Physics",
+  "version": "1.0",
+  "icon": "atom",
+  "author": "yetCalc",
+  "contact": "https://github.com/Yet-Zio/yetCalc",
+  "license": "CC0-1.0",
+  "description": "Motion, energy and waves. The gravity in the settings is used by all functions, so you can calculate on other planets.",
+  "settings": [
+    {
+      "name": "gravity",
+      "label": "Gravity",
+      "type": "choice",
+      "default": "9.80665",
+      "options": [
+        {
+          "label": "Earth",
+          "value": "9.80665"
+        },
+        {
+          "label": "Moon",
+          "value": "1.62"
+        },
+        {
+          "label": "Mars",
+          "value": "3.73"
+        },
+        {
+          "label": "Jupiter",
+          "value": "24.79"
+        }
+      ]
+    }
+  ],
+  "constants": [
+    {
+      "name": "vsound",
+      "value": "343",
+      "description": "Speed of sound in air at 20 °C, in m/s"
+    },
+    {
+      "name": "rhowater",
+      "value": "998.2",
+      "description": "Density of water at 20 °C, in kg/m³"
+    }
+  ],
+  "functions": [
+    {
+      "name": "kinetic",
+      "parameters": [
+        "m",
+        "v"
+      ],
+      "expression": "m*v^2/2",
+      "description": "Kinetic energy in J"
+    },
+    {
+      "name": "potential",
+      "parameters": [
+        "m",
+        "h"
+      ],
+      "expression": "m*gravity*h",
+      "description": "Potential energy in J"
+    },
+    {
+      "name": "falltime",
+      "parameters": [
+        "h"
+      ],
+      "expression": "sqrt(2*h/gravity)",
+      "description": "Time to fall from a height, in s"
+    },
+    {
+      "name": "fallspeed",
+      "parameters": [
+        "h"
+      ],
+      "expression": "sqrt(2*h*gravity)",
+      "description": "Speed after falling from a height, in m/s"
+    },
+    {
+      "name": "period",
+      "parameters": [
+        "l"
+      ],
+      "expression": "2*pi*sqrt(l/gravity)",
+      "description": "Swing time of a pendulum with a length in m"
+    }
+  ],
+  "keys": [
+    {
+      "name": "PHYS",
+      "title": "Physics",
+      "keys": [
+        {
+          "label": "kinetic"
+        },
+        {
+          "label": "potential"
+        },
+        {
+          "label": "falltime"
+        },
+        {
+          "label": "fallspeed"
+        },
+        {
+          "label": "period"
+        },
+        {
+          "label": "vsound"
+        },
+        {
+          "label": "rhowater"
+        },
+        {
+          "label": ",",
+          "input": ","
+        },
+        {
+          "label": "gravity",
+          "input": "gravity"
+        }
+      ]
+    }
+  ],
+  "tools": [
+    {
+      "id": "fall",
+      "icon": "speed",
+      "name": "Free fall",
+      "description": "Without the resistance of the air",
+      "fields": [
+        {
+          "name": "height",
+          "label": "Height",
+          "default": "20",
+          "unit": "m"
+        }
+      ],
+      "results": [
+        {
+          "label": "Time",
+          "expression": "falltime(height)",
+          "decimals": 2,
+          "unit": "s"
+        },
+        {
+          "label": "Speed",
+          "expression": "fallspeed(height)*3.6",
+          "decimals": 1,
+          "unit": "km/h"
+        }
+      ]
+    },
+    {
+      "id": "throw",
+      "icon": "graph",
+      "name": "Throw",
+      "description": "How far a ball flies on level ground",
+      "fields": [
+        {
+          "name": "speed",
+          "label": "Speed",
+          "default": "15",
+          "unit": "m/s"
+        },
+        {
+          "name": "angle",
+          "label": "Angle",
+          "default": "45",
+          "unit": "°"
+        }
+      ],
+      "results": [
+        {
+          "label": "Distance",
+          "expression": "speed^2*sin(2*angle)/gravity",
+          "decimals": 2,
+          "unit": "m"
+        },
+        {
+          "label": "Highest point",
+          "expression": "(speed*sin(angle))^2/(2*gravity)",
+          "decimals": 2,
+          "unit": "m"
+        },
+        {
+          "label": "Time",
+          "expression": "2*speed*sin(angle)/gravity",
+          "decimals": 2,
+          "unit": "s"
+        }
+      ]
+    },
+    {
+      "id": "thunder",
+      "icon": "electricity",
+      "name": "Thunderstorm",
+      "description": "How far away the lightning was",
+      "fields": [
+        {
+          "name": "seconds",
+          "label": "Seconds until the thunder",
+          "default": "6",
+          "unit": "s"
+        }
+      ],
+      "results": [
+        {
+          "label": "Distance",
+          "expression": "vsound*seconds/1000",
+          "decimals": 1,
+          "unit": "km"
+        }
+      ]
+    }
+  ],
+  "modes": [
+    {
+      "id": "lab",
+      "name": "Physics",
+      "tools": [
+        "fall",
+        "throw",
+        "thunder"
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "name": "Two waves that beat",
+      "lines": [
+        {
+          "text": "y=sin(5x)+sin(5.5x)",
+          "color": 0
+        },
+        {
+          "text": "y=2cos(0.25x)",
+          "color": 1
+        }
+      ]
+    },
+    {
+      "name": "Damped swing",
+      "lines": [
+        {
+          "text": "y=4e^(-x/5)*cos(3x){x>0}",
+          "color": 2
+        }
+      ]
+    }
+  ]
+}

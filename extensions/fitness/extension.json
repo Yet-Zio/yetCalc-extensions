@@ -1,0 +1,222 @@
+{
+  "format": 1,
+  "id": "fitness",
+  "name": "Fitness",
+  "version": "1.0",
+  "icon": "fitness",
+  "author": "yetCalc",
+  "contact": "https://github.com/Yet-Zio/yetCalc",
+  "license": "CC0-1.0",
+  "description": "Running pace, heart rate and energy use. Estimates for healthy adults, no medical advice.",
+  "tools": [
+    {
+      "id": "pace",
+      "icon": "speed",
+      "name": "Running pace",
+      "description": "Time for one kilometer",
+      "fields": [
+        {
+          "name": "distance",
+          "label": "Distance",
+          "default": "10",
+          "unit": "km"
+        },
+        {
+          "name": "hours",
+          "label": "Hours",
+          "default": "0"
+        },
+        {
+          "name": "minutes",
+          "label": "Minutes",
+          "default": "52"
+        }
+      ],
+      "results": [
+        {
+          "label": "Minutes per km",
+          "expression": "floor((hours*60+minutes)/distance)",
+          "decimals": 0,
+          "unit": "min"
+        },
+        {
+          "label": "and seconds",
+          "expression": "frac((hours*60+minutes)/distance)*60",
+          "decimals": 0,
+          "unit": "s"
+        },
+        {
+          "label": "Speed",
+          "expression": "distance/(hours+minutes/60)",
+          "decimals": 1,
+          "unit": "km/h"
+        }
+      ]
+    },
+    {
+      "id": "finish",
+      "icon": "time",
+      "name": "Finish time",
+      "description": "At a steady pace",
+      "fields": [
+        {
+          "name": "distance",
+          "label": "Distance",
+          "default": "21.0975",
+          "unit": "km"
+        },
+        {
+          "name": "minutes",
+          "label": "Minutes per km",
+          "default": "5"
+        },
+        {
+          "name": "seconds",
+          "label": "and seconds",
+          "default": "30"
+        }
+      ],
+      "results": [
+        {
+          "label": "Hours",
+          "expression": "floor(distance*(minutes+seconds/60)/60)",
+          "decimals": 0,
+          "unit": "h"
+        },
+        {
+          "label": "and minutes",
+          "expression": "frac(distance*(minutes+seconds/60)/60)*60",
+          "decimals": 0,
+          "unit": "min"
+        }
+      ]
+    },
+    {
+      "id": "pulse",
+      "icon": "heart",
+      "name": "Training pulse",
+      "description": "Ranges from age and resting pulse",
+      "fields": [
+        {
+          "name": "age",
+          "label": "Age",
+          "default": "35"
+        },
+        {
+          "name": "rest",
+          "label": "Resting pulse",
+          "default": "62",
+          "unit": "bpm"
+        }
+      ],
+      "results": [
+        {
+          "label": "Highest pulse",
+          "expression": "208-0.7*age",
+          "decimals": 0,
+          "unit": "bpm",
+          "name": "top"
+        },
+        {
+          "label": "Easy up to",
+          "expression": "rest+0.7*(top-rest)",
+          "decimals": 0,
+          "unit": "bpm"
+        },
+        {
+          "label": "Hard from",
+          "expression": "rest+0.8*(top-rest)",
+          "decimals": 0,
+          "unit": "bpm"
+        }
+      ]
+    },
+    {
+      "id": "energy",
+      "icon": "energy",
+      "name": "Energy per day",
+      "description": "After the formula of Mifflin and St Jeor",
+      "fields": [
+        {
+          "name": "weight",
+          "label": "Weight",
+          "default": "70",
+          "unit": "kg"
+        },
+        {
+          "name": "height",
+          "label": "Height",
+          "default": "172",
+          "unit": "cm"
+        },
+        {
+          "name": "age",
+          "label": "Age",
+          "default": "35"
+        },
+        {
+          "name": "body",
+          "label": "Formula for",
+          "type": "choice",
+          "default": "5",
+          "options": [
+            {
+              "label": "Men",
+              "value": "5"
+            },
+            {
+              "label": "Women",
+              "value": "-161"
+            }
+          ]
+        },
+        {
+          "name": "active",
+          "label": "Activity",
+          "type": "choice",
+          "default": "1.4",
+          "options": [
+            {
+              "label": "Mostly sitting",
+              "value": "1.4"
+            },
+            {
+              "label": "Some movement",
+              "value": "1.6"
+            },
+            {
+              "label": "Much movement",
+              "value": "1.8"
+            }
+          ]
+        }
+      ],
+      "results": [
+        {
+          "label": "Per day",
+          "expression": "(10*weight+6.25*height-5*age+body)*active",
+          "decimals": 0,
+          "unit": "kcal"
+        },
+        {
+          "label": "At rest",
+          "expression": "10*weight+6.25*height-5*age+body",
+          "decimals": 0,
+          "unit": "kcal"
+        }
+      ]
+    }
+  ],
+  "modes": [
+    {
+      "id": "training",
+      "name": "Fitness",
+      "tools": [
+        "pace",
+        "finish",
+        "pulse",
+        "energy"
+      ]
+    }
+  ]
+}

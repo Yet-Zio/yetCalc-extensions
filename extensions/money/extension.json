@@ -1,0 +1,165 @@
+{
+  "format": 1,
+  "id": "money",
+  "name": "Money plus",
+  "version": "1.0",
+  "icon": "money",
+  "author": "yetCalc",
+  "contact": "https://github.com/Yet-Zio/yetCalc",
+  "license": "CC0-1.0",
+  "description": "More about prices and interest: which pack is cheaper, effective interest, break-even and doubling time.",
+  "functions": [
+    {
+      "name": "apy",
+      "parameters": [
+        "r",
+        "n"
+      ],
+      "expression": "((1+r/100/n)^n-1)*100",
+      "description": "Yearly yield in percent of r percent interest, paid n times a year"
+    },
+    {
+      "name": "cagr",
+      "parameters": [
+        "a",
+        "b",
+        "y"
+      ],
+      "expression": "((b/a)^(1/y)-1)*100",
+      "description": "Yearly growth in percent from a to b in y years"
+    }
+  ],
+  "tools": [
+    {
+      "id": "compare",
+      "name": "Which pack is cheaper?",
+      "description": "Price for the same amount",
+      "fields": [
+        {
+          "name": "pricea",
+          "label": "Price of the first pack",
+          "default": "3.49"
+        },
+        {
+          "name": "sizea",
+          "label": "Amount in it",
+          "default": "500"
+        },
+        {
+          "name": "priceb",
+          "label": "Price of the second pack",
+          "default": "4.79"
+        },
+        {
+          "name": "sizeb",
+          "label": "Amount in it",
+          "default": "750"
+        }
+      ],
+      "results": [
+        {
+          "label": "First pack, for 100",
+          "expression": "pricea/sizea*100",
+          "decimals": 2
+        },
+        {
+          "label": "Second pack, for 100",
+          "expression": "priceb/sizeb*100",
+          "decimals": 2
+        },
+        {
+          "label": "The second costs more or less",
+          "expression": "((priceb/sizeb)/(pricea/sizea)-1)*100",
+          "decimals": 1,
+          "unit": "%"
+        }
+      ]
+    },
+    {
+      "id": "breakeven",
+      "icon": "chart",
+      "name": "Break-even",
+      "description": "How many pieces cover the costs",
+      "fields": [
+        {
+          "name": "fixed",
+          "label": "Fixed costs",
+          "default": "2400"
+        },
+        {
+          "name": "sale",
+          "label": "Selling price",
+          "default": "29"
+        },
+        {
+          "name": "each",
+          "label": "Costs for each",
+          "default": "11"
+        }
+      ],
+      "results": [
+        {
+          "label": "Pieces",
+          "expression": "ceil(fixed/(sale-each))",
+          "decimals": 0
+        },
+        {
+          "label": "Sales",
+          "expression": "ceil(fixed/(sale-each))*sale",
+          "decimals": 2
+        }
+      ]
+    },
+    {
+      "id": "double",
+      "icon": "time",
+      "name": "Doubling time",
+      "description": "How long money needs to double",
+      "fields": [
+        {
+          "name": "rate",
+          "label": "Interest per year",
+          "default": "4",
+          "unit": "%"
+        }
+      ],
+      "results": [
+        {
+          "label": "Years",
+          "expression": "ln(2)/ln(1+rate/100)",
+          "decimals": 1
+        }
+      ]
+    },
+    {
+      "id": "subscription",
+      "icon": "date",
+      "name": "Subscription or buying?",
+      "description": "When buying pays off",
+      "fields": [
+        {
+          "name": "price",
+          "label": "Price to buy",
+          "default": "119"
+        },
+        {
+          "name": "monthly",
+          "label": "Subscription for a month",
+          "default": "7.99"
+        }
+      ],
+      "results": [
+        {
+          "label": "Months",
+          "expression": "ceil(price/monthly)",
+          "decimals": 0
+        },
+        {
+          "label": "Subscription for 5 years",
+          "expression": "monthly*60",
+          "decimals": 2
+        }
+      ]
+    }
+  ]
+}

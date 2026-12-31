@@ -1,0 +1,92 @@
+{
+  "format": 1,
+  "id": "beautiful-curves",
+  "name": "Beautiful curves",
+  "version": "1.0",
+  "icon": "graph",
+  "author": "yetCalc",
+  "contact": "https://github.com/Yet-Zio/yetCalc",
+  "license": "CC0-1.0",
+  "description": "Curves for the graphing mode that are nice to look at and to play with.",
+  "graphs": [
+    {
+      "name": "Butterfly",
+      "lines": [
+        {
+          "text": "(sin(t)*(e^cos(t)-2cos(4t)-sin(t/12)^5),cos(t)*(e^cos(t)-2cos(4t)-sin(t/12)^5))",
+          "color": 0
+        }
+      ]
+    },
+    {
+      "name": "Rose with a slider",
+      "lines": [
+        {
+          "text": "r=4sin(n*θ)",
+          "color": 0
+        },
+        {
+          "text": "n=5",
+          "color": 1
+        }
+      ]
+    },
+    {
+      "name": "Spiral",
+      "lines": [
+        {
+          "text": "r=θ/3",
+          "color": 0
+        }
+      ]
+    },
+    {
+      "name": "Lissajous curve",
+      "lines": [
+        {
+          "text": "(4sin(a*t),4sin(b*t))",
+          "color": 0
+        },
+        {
+          "text": "a=3",
+          "color": 1
+        },
+        {
+          "text": "b=4",
+          "color": 2
+        }
+      ]
+    },
+    {
+      "name": "Four leaves",
+      "lines": [
+        {
+          "text": "(x^2+y^2)^3=16x^2*y^2",
+          "color": 0
+        }
+      ]
+    },
+    {
+      "name": "Bean",
+      "lines": [
+        {
+          "text": "r=3-3sin(θ)",
+          "color": 0
+        },
+        {
+          "text": "r=1.5+1.5cos(θ)",
+          "color": 1
+        }
+      ]
+    },
+    {
+      "name": "Tiles",
+      "lines": [
+        {
+          "text": "sin(x)*sin(y)=0.2",
+          "color": 0
+        }
+      ]
+    }
+  ]
+}

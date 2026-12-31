@@ -1,0 +1,272 @@
+{
+  "format": 1,
+  "id": "electronics",
+  "name": "Electronics",
+  "version": "1.0",
+  "icon": "electronics",
+  "author": "yetCalc",
+  "contact": "https://github.com/Yet-Zio/yetCalc",
+  "license": "CC0-1.0",
+  "description": "Resistors, LEDs, filters and batteries for the workbench. Adds functions for the calculator and a mode with tools.",
+  "functions": [
+    {
+      "name": "par",
+      "parameters": [
+        "a",
+        "b"
+      ],
+      "expression": "a*b/(a+b)",
+      "description": "Two resistors in parallel"
+    },
+    {
+      "name": "divider",
+      "parameters": [
+        "v",
+        "a",
+        "b"
+      ],
+      "expression": "v*b/(a+b)",
+      "description": "Voltage at b in a voltage divider of a and b"
+    },
+    {
+      "name": "powerUI",
+      "parameters": [
+        "u",
+        "c"
+      ],
+      "expression": "u*c",
+      "description": "Power from voltage and current"
+    },
+    {
+      "name": "cutoff",
+      "parameters": [
+        "r",
+        "c"
+      ],
+      "expression": "1/(2*pi*r*c)",
+      "description": "Cutoff frequency of an RC filter in Hz"
+    },
+    {
+      "name": "reactC",
+      "parameters": [
+        "f",
+        "c"
+      ],
+      "expression": "1/(2*pi*f*c)",
+      "description": "Reactance of a capacitor in ohms"
+    },
+    {
+      "name": "reactL",
+      "parameters": [
+        "f",
+        "l"
+      ],
+      "expression": "2*pi*f*l",
+      "description": "Reactance of a coil in ohms"
+    }
+  ],
+  "keys": [
+    {
+      "name": "ELEC",
+      "title": "Electronics",
+      "keys": [
+        {
+          "label": "par"
+        },
+        {
+          "label": "divider"
+        },
+        {
+          "label": "cutoff"
+        },
+        {
+          "label": "reactC"
+        },
+        {
+          "label": "reactL"
+        },
+        {
+          "label": ",",
+          "input": ","
+        },
+        {
+          "label": "k",
+          "input": "*10^3"
+        },
+        {
+          "label": "µ",
+          "input": "*10^-6"
+        },
+        {
+          "label": "n",
+          "input": "*10^-9"
+        }
+      ]
+    }
+  ],
+  "tools": [
+    {
+      "id": "led",
+      "name": "LED resistor",
+      "description": "The resistor in front of an LED",
+      "fields": [
+        {
+          "name": "supply",
+          "label": "Supply voltage",
+          "default": "5",
+          "unit": "V"
+        },
+        {
+          "name": "forward",
+          "label": "Voltage of the LED",
+          "default": "2",
+          "unit": "V"
+        },
+        {
+          "name": "current",
+          "label": "Current",
+          "default": "20",
+          "unit": "mA"
+        }
+      ],
+      "results": [
+        {
+          "label": "Resistor",
+          "expression": "(supply-forward)/(current/1000)",
+          "decimals": 0,
+          "unit": "Ω"
+        },
+        {
+          "label": "Power in the resistor",
+          "expression": "(supply-forward)*current",
+          "decimals": 0,
+          "unit": "mW"
+        }
+      ]
+    },
+    {
+      "id": "ohm",
+      "icon": "electricity",
+      "name": "Ohm's law",
+      "description": "Current and power of a resistor",
+      "fields": [
+        {
+          "name": "voltage",
+          "label": "Voltage",
+          "default": "12",
+          "unit": "V"
+        },
+        {
+          "name": "ohms",
+          "label": "Resistance",
+          "default": "470",
+          "unit": "Ω"
+        }
+      ],
+      "results": [
+        {
+          "label": "Current",
+          "expression": "voltage/ohms*1000",
+          "decimals": 2,
+          "unit": "mA"
+        },
+        {
+          "label": "Power",
+          "expression": "voltage^2/ohms",
+          "decimals": 3,
+          "unit": "W"
+        }
+      ]
+    },
+    {
+      "id": "divider",
+      "name": "Voltage divider",
+      "description": "The voltage between two resistors",
+      "fields": [
+        {
+          "name": "voltage",
+          "label": "Input voltage",
+          "default": "9",
+          "unit": "V"
+        },
+        {
+          "name": "upper",
+          "label": "Upper resistor",
+          "default": "10000",
+          "unit": "Ω"
+        },
+        {
+          "name": "lower",
+          "label": "Lower resistor",
+          "default": "4700",
+          "unit": "Ω"
+        }
+      ],
+      "results": [
+        {
+          "label": "Output voltage",
+          "expression": "divider(voltage,upper,lower)",
+          "decimals": 3,
+          "unit": "V"
+        },
+        {
+          "label": "Current",
+          "expression": "voltage/(upper+lower)*1000",
+          "decimals": 3,
+          "unit": "mA"
+        }
+      ]
+    },
+    {
+      "id": "battery",
+      "icon": "electricity",
+      "name": "Battery life",
+      "description": "How long a battery lasts",
+      "fields": [
+        {
+          "name": "capacity",
+          "label": "Capacity",
+          "default": "2500",
+          "unit": "mAh"
+        },
+        {
+          "name": "load",
+          "label": "Current",
+          "default": "35",
+          "unit": "mA"
+        },
+        {
+          "name": "usable",
+          "label": "Usable part",
+          "default": "85",
+          "unit": "%"
+        }
+      ],
+      "results": [
+        {
+          "label": "Hours",
+          "expression": "capacity*usable/100/load",
+          "decimals": 1,
+          "unit": "h"
+        },
+        {
+          "label": "Days",
+          "expression": "capacity*usable/100/load/24",
+          "decimals": 1
+        }
+      ]
+    }
+  ],
+  "modes": [
+    {
+      "id": "bench",
+      "name": "Electronics",
+      "tools": [
+        "led",
+        "ohm",
+        "divider",
+        "battery"
+      ]
+    }
+  ]
+}
