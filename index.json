@@ -13,7 +13,7 @@
       "license": "CC0-1.0",
       "version": "1.0",
       "added": "2026-12-31",
-      "downloads": 6,
+      "downloads": 22,
       "icon": "graph",
       "adds": "7 graphs"
     },
@@ -28,7 +28,7 @@
       "license": "CC0-1.0",
       "version": "1.0",
       "added": "2026-12-31",
-      "downloads": 11,
+      "downloads": 30,
       "icon": "electronics",
       "adds": "6 functions, 1 set of keys, 4 tools, 1 mode"
     },
@@ -43,7 +43,7 @@
       "license": "CC0-1.0",
       "version": "1.0",
       "added": "2026-12-31",
-      "downloads": 5,
+      "downloads": 16,
       "icon": "fitness",
       "adds": "4 tools, 1 mode"
     },
@@ -58,7 +58,7 @@
       "license": "CC0-1.0",
       "version": "1.0",
       "added": "2026-12-31",
-      "downloads": 4,
+      "downloads": 23,
       "icon": "shapes",
       "adds": "6 functions, 1 set of keys, 3 tools"
     },
@@ -73,7 +73,7 @@
       "license": "CC0-1.0",
       "version": "1.0",
       "added": "2026-12-31",
-      "downloads": 4,
+      "downloads": 27,
       "icon": "money",
       "adds": "2 functions, 4 tools"
     },
@@ -88,7 +88,7 @@
       "license": "CC0-1.0",
       "version": "1.0",
       "added": "2026-12-31",
-      "downloads": 3,
+      "downloads": 11,
       "icon": "history",
       "adds": "14 units"
     },
@@ -103,7 +103,7 @@
       "license": "CC0-1.0",
       "version": "1.0",
       "added": "2026-12-31",
-      "downloads": 6,
+      "downloads": 27,
       "icon": "atom",
       "adds": "5 functions, 2 constants, 1 set of keys, 3 tools, 1 mode, 2 graphs"
     }
